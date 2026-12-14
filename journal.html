@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#faf8f2" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>山间手帐 · Stillfolio</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="journal.css" />
+    <script defer src="content.js"></script>
+    <script defer src="vault.js"></script>
+    <script defer src="radio.js"></script>
+    <script defer src="postcard.js"></script>
+    <script defer src="journal.js"></script>
+  </head>
+  <body>
+    <header></header>
+    <main class="wrap" id="journal"></main>
+    <aside id="deck" hidden>
+      <div class="wrap">
+        <strong></strong><audio controls preload="none"></audio>
+        <div id="station-controls"></div>
+        <button id="skip"></button><button id="silence"></button>
+      </div>
+    </aside>
+    <dialog aria-labelledby="title"><div id="panel"></div></dialog>
+    <div id="flash" role="status"></div>
+    <noscript>请启用 JavaScript 打开手帐。Enable JavaScript to use the journal.</noscript>
+  </body>
+</html>

@@ -3,6 +3,12 @@ const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const dialog = $('dialog');
 const svg = {
+  journal: '<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4M11 8h5m-5 4h3"/>',
+  wave: '<path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/>',
+  prev: '<path d="M5 5v14"/><path d="M19 5 8 12l11 7Z" fill="currentColor"/>',
+  next: '<path d="M19 5v14"/><path d="m5 5 11 7-11 7Z" fill="currentColor"/>',
+  stop: '<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>',
+  volume: '<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
   globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   moon: '<path d="M20.8 14a9.2 9.2 0 0 1-10.7-11 9.3 9.3 0 1 0 10.7 11Z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
@@ -105,6 +111,7 @@ function render() {
     <a class="brand" href="#home"><img width="48" height="36" src="assets/mark.svg" alt="">${tr(site.name)}</a>
     <nav id="nav">${links()}</nav>
     <div class="controls">
+     <a class="journal-entry" href="journal.html" aria-label="${t('山间手帐', 'Journal')}">${icon('journal')}<span>${t('<span>山间</span>手帐', 'Journal')}</span></a>
      <button id="lang" aria-label="${t('Switch to English', '切换中文')}">${icon('globe')}${t('EN', '中文')}</button>
      <button id="theme"></button>
      <button id="menu" aria-controls="nav" aria-label="${t('导航', 'Navigation')}"></button>
@@ -122,6 +129,7 @@ function render() {
           ${resumeButton()}
         </div>
       </div>
+      <a class="radio-shortcut" href="#radio">${icon('wave')}${t('山间电台', 'Mountain radio')}${icon('down')}</a>
     </div></div>
     ${
       site.projects.length
@@ -140,6 +148,7 @@ function render() {
     </section>`
         : ''
     }
+    ${portal.markup()}
     ${
       site.notes.length
         ? `<section class="wrap" id="notes">
@@ -156,6 +165,7 @@ function render() {
   $('footer').innerHTML =
     `<div class="wrap bottom"><span>Stillfolio &nbsp; / &nbsp; ${tr(site.disclosure)}</span><a href="#home">${t('回到顶部', 'Back to top')}${icon('up')}</a></div>`;
   view();
+  portal.bind();
   active();
   $('#theme').onclick = () => {
     dark = !dark;
@@ -318,6 +328,7 @@ function forest() {
       if (playing) {
         await ctx.suspend();
       } else {
+        portal.stop();
         await ctx.resume();
         master.gain.setTargetAtTime(1, ctx.currentTime, 0.15);
       }
